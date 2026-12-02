@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Swarnima & Ujjwal Wedding Celebration | 25–26 January</title>
+    <title>Swarnima &amp; Ujjwal Wedding Celebration | 25th &amp; 26th Jan, 2026</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
@@ -38,25 +38,25 @@
 </head>
 <body class="selection:bg-[#C5A880] selection:text-[#1c1816]">
 
-    <!-- Background Audio: Put your file at assets/music.mp3 -->
+    <!-- Background Audio: Place music file at assets/music.mp3 -->
     <audio id="bgMusic" loop>
         <source src="assets/music.mp3" type="audio/mpeg">
         <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf756.mp3?filename=romantic-guitars-112133.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- Page 1: Landing / Intro Overlay (2 Cards: Swarnima & Ujjwal | Ujjwal & Swarnima) -->
+    <!-- Page 1: Landing Page (2 Cards) -->
     <div id="introOverlay" class="fixed inset-0 z-50 bg-[#1c1816] flex flex-col items-center justify-center text-center p-6 transition-opacity duration-700">
         <div class="max-w-xl w-full space-y-8">
             <p class="text-[11px] uppercase tracking-[0.3em] text-[#C5A880] font-light">Tap a card to begin • With a little music 🤍</p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <button type="button" onclick="startExperience()" class="p-7 rounded-2xl bg-[#282320] border border-[#C5A880]/40 hover:border-[#C5A880] transition text-center cursor-pointer shadow-xl">
-                    <span class="block text-[10px] uppercase tracking-[0.25em] text-[#C5A880] mb-2">Card 01</span>
+                    <span class="block text-[10px] uppercase tracking-[0.25em] text-[#C5A880] mb-2">Card 1</span>
                     <span class="font-serif-custom italic text-3xl text-white">Swarnima &amp; Ujjwal</span>
                 </button>
 
                 <button type="button" onclick="startExperience()" class="p-7 rounded-2xl bg-[#282320] border border-[#C5A880]/40 hover:border-[#C5A880] transition text-center cursor-pointer shadow-xl">
-                    <span class="block text-[10px] uppercase tracking-[0.25em] text-[#C5A880] mb-2">Card 02</span>
+                    <span class="block text-[10px] uppercase tracking-[0.25em] text-[#C5A880] mb-2">Card 2</span>
                     <span class="font-serif-custom italic text-3xl text-white">Ujjwal &amp; Swarnima</span>
                 </button>
             </div>
@@ -66,12 +66,12 @@
     <!-- Main Content -->
     <div id="mainContent" class="opacity-0 transition-opacity duration-1000">
 
-        <!-- Page 2: Couple, Dates & Venue -->
+        <!-- Page 2: Couple, Date & Venue -->
         <header class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 py-16 border-b border-stone-800 bg-espresso">
             <div class="absolute inset-0 z-0 opacity-20 bg-[radial-gradient(#C5A880_1px,transparent_1px)] [background-size:24px_24px]"></div>
 
             <div class="relative z-10 max-w-2xl mx-auto space-y-6">
-                <p class="text-[11px] uppercase tracking-[0.3em] text-[#C5A880] font-light">Swarnima &amp; Ujjwal • Ujjwal &amp; Swarnima</p>
+                <p class="text-xs uppercase tracking-[0.25em] text-[#C5A880] font-light">Swarnima &amp; Ujjwal , Ujjwal &amp; Swarnima</p>
 
                 <h1 class="text-5xl md:text-7xl font-light tracking-wide text-white italic">
                     Swarnima <span class="not-italic font-light text-[#C5A880] text-4xl md:text-6xl">&amp;</span> Ujjwal
@@ -87,8 +87,8 @@
                     <span class="inline-block border border-[#C5A880]/50 px-8 py-3 rounded-full text-xs uppercase tracking-[0.25em] text-[#C5A880] bg-[#282320] shadow-md font-light">
                         ✨ 25th &amp; 26th Jan, 2026
                     </span>
-                    <p class="text-sm tracking-wider text-stone-200 pt-2 font-light">Anandi Magic World</p>
-                    <p class="text-xs tracking-wider text-stone-400 font-light">Lucknow, India</p>
+                    <p class="text-base tracking-wider text-stone-200 pt-2 font-light">Anandi Magic World</p>
+                    <p class="text-xs tracking-wider text-stone-400 font-light">Lucknow India</p>
                 </div>
 
                 <div class="pt-6">
@@ -99,31 +99,29 @@
             </div>
         </header>
 
-        <!-- Pages 3 & 4: Featured Photos (Photo 1 & Photo 15) -->
+        <!-- Page 3: Photo 1 -->
         <section class="py-16 bg-espresso px-6 border-b border-stone-800">
-            <div class="max-w-4xl mx-auto space-y-8">
-                <div class="text-center">
-                    <p class="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-light mb-2">Moments</p>
-                    <h2 class="text-4xl font-serif-custom font-light text-white">Featured Frames</h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Page 3: Photo 1 -->
-                    <div class="rounded-2xl overflow-hidden border border-[#C5A880]/30 bg-espresso-light p-3 shadow-xl">
-                        <img src="assets/photo-1.jpg" alt="Photo 1" class="w-full h-80 object-cover rounded-xl bg-[#201B18]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="hidden h-80 rounded-xl bg-[#201B18] flex-col items-center justify-center p-6 text-center border border-stone-700/60">
-                            <span class="text-xs uppercase tracking-widest text-[#C5A880] mb-1">Page 3 • Photo 1</span>
-                            <span class="text-[11px] text-stone-400">Put file at: assets/photo-1.jpg</span>
-                        </div>
+            <div class="max-w-3xl mx-auto space-y-4">
+                <p class="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-light text-center">Page 3</p>
+                <div class="rounded-2xl overflow-hidden border border-[#C5A880]/30 bg-espresso-light p-3 shadow-xl">
+                    <img src="assets/photo-1.jpg" alt="Photo 1" class="w-full h-96 object-cover rounded-xl bg-[#201B18]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hidden h-96 rounded-xl bg-[#201B18] flex-col items-center justify-center p-6 text-center border border-stone-700/60">
+                        <span class="text-xs uppercase tracking-widest text-[#C5A880] mb-1">Photo 1</span>
+                        <span class="text-[11px] text-stone-400">assets/photo-1.jpg</span>
                     </div>
+                </div>
+            </div>
+        </section>
 
-                    <!-- Page 4: Photo 15 -->
-                    <div class="rounded-2xl overflow-hidden border border-[#C5A880]/30 bg-espresso-light p-3 shadow-xl">
-                        <img src="assets/photo-15.jpg" alt="Photo 15" class="w-full h-80 object-cover rounded-xl bg-[#201B18]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="hidden h-80 rounded-xl bg-[#201B18] flex-col items-center justify-center p-6 text-center border border-stone-700/60">
-                            <span class="text-xs uppercase tracking-widest text-[#C5A880] mb-1">Page 4 • Photo 15</span>
-                            <span class="text-[11px] text-stone-400">Put file at: assets/photo-15.jpg</span>
-                        </div>
+        <!-- Page 4: Photo 15 -->
+        <section class="py-16 bg-espresso px-6 border-b border-stone-800">
+            <div class="max-w-3xl mx-auto space-y-4">
+                <p class="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-light text-center">Page 4</p>
+                <div class="rounded-2xl overflow-hidden border border-[#C5A880]/30 bg-espresso-light p-3 shadow-xl">
+                    <img src="assets/photo-15.jpg" alt="Photo 15" class="w-full h-96 object-cover rounded-xl bg-[#201B18]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hidden h-96 rounded-xl bg-[#201B18] flex-col items-center justify-center p-6 text-center border border-stone-700/60">
+                        <span class="text-xs uppercase tracking-widest text-[#C5A880] mb-1">Photo 15</span>
+                        <span class="text-[11px] text-stone-400">assets/photo-15.jpg</span>
                     </div>
                 </div>
             </div>
@@ -133,37 +131,33 @@
         <section class="py-20 px-6 bg-espresso border-b border-stone-800">
             <div class="max-w-3xl mx-auto">
                 <div class="text-center mb-16">
-                    <p class="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-light mb-2">Schedule of Events</p>
+                    <p class="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-light mb-2">Page 5</p>
                     <h2 class="text-4xl md:text-5xl font-serif-custom font-light text-white">Wedding Events Details</h2>
                 </div>
 
                 <div class="space-y-8">
                     <div class="bg-espresso-light p-8 rounded-2xl border border-stone-800 shadow-md">
-                        <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">25th January • 3:00 PM</span>
-                        <h3 class="text-2xl font-serif-custom font-light text-white mb-1">Henna &amp; Hues</h3>
-                        <p class="text-sm text-stone-300 font-light mb-3">Mehendi</p>
-                        <p class="text-xs text-stone-400 font-light">📍 Mirage Hall, Anandi Magic World, Lucknow</p>
+                        <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">25th January, 3 PM</span>
+                        <h3 class="text-2xl font-serif-custom font-light text-white mb-1">Henna &amp; Hues - Mehendi</h3>
+                        <p class="text-xs text-stone-400 font-light">📍 Mirage Hall, Anandi Magic World, Lucknow India</p>
                     </div>
 
                     <div class="bg-espresso-light p-8 rounded-2xl border border-stone-800 shadow-md">
-                        <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">25th January • 7:30 PM</span>
-                        <h3 class="text-2xl font-serif-custom font-light text-white mb-1">A Symphony of Love</h3>
-                        <p class="text-sm text-stone-300 font-light mb-3">Engagement &amp; Sangeet</p>
-                        <p class="text-xs text-stone-400 font-light">📍 Crystal Lawn, Anandi Magic World, Lucknow</p>
+                        <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">25th January, 7:30 PM</span>
+                        <h3 class="text-2xl font-serif-custom font-light text-white mb-1">A Symphony of Love - Engagement &amp; Sangeet</h3>
+                        <p class="text-xs text-stone-400 font-light">📍 Crystal Lawn, Anandi Magic World, Lucknow India</p>
                     </div>
 
                     <div class="bg-espresso-light p-8 rounded-2xl border border-stone-800 shadow-md">
-                        <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">26th January • 10:00 AM</span>
-                        <h3 class="text-2xl font-serif-custom font-light text-white mb-1">The Golden Affair</h3>
-                        <p class="text-sm text-stone-300 font-light mb-3">Haldi Carnival</p>
-                        <p class="text-xs text-stone-400 font-light">📍 Pool Side Area, Anandi Magic World, Lucknow</p>
+                        <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">26th January, 10 am</span>
+                        <h3 class="text-2xl font-serif-custom font-light text-white mb-1">The Golden Affair - Haldi Carnival</h3>
+                        <p class="text-xs text-stone-400 font-light">📍 Pool Side Area, Anandi Magic World, Lucknow India</p>
                     </div>
 
                     <div class="bg-espresso-light p-8 rounded-2xl border border-stone-800 shadow-md">
-                        <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">26th January • 7:30 PM</span>
-                        <h3 class="text-2xl font-serif-custom font-light text-white mb-1">Royal Affair</h3>
-                        <p class="text-sm text-stone-300 font-light mb-3">Wedding Celebration</p>
-                        <p class="text-xs text-stone-400 font-light">📍 Paradise Lawn, Anandi Magic World, Lucknow</p>
+                        <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">26th January, 7:30 PM</span>
+                        <h3 class="text-2xl font-serif-custom font-light text-white mb-1">Royal Affair - Wedding Celebration</h3>
+                        <p class="text-xs text-stone-400 font-light">📍 Paradise Lawn, Anandi Magic World, Lucknow India</p>
                     </div>
                 </div>
             </div>
@@ -172,7 +166,7 @@
         <!-- Page 6: What To Wear -->
         <section class="py-20 px-6 bg-espresso-light border-b border-stone-800">
             <div class="max-w-4xl mx-auto text-center">
-                <p class="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-light mb-2">Dress Code</p>
+                <p class="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-light mb-2">Page 6</p>
                 <h2 class="text-4xl font-serif-custom font-light text-white mb-12">What To Wear</h2>
 
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
@@ -196,12 +190,12 @@
             </div>
         </section>
 
-        <!-- Page 7: Playlist / Songs -->
+        <!-- Page 7: Songs List -->
         <section class="py-20 px-6 bg-espresso text-center border-b border-stone-800">
             <div class="max-w-xl mx-auto space-y-8">
                 <div>
-                    <p class="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-light mb-2">Songs &amp; Vibes</p>
-                    <h2 class="text-4xl font-serif-custom font-light text-white italic">Our Playlist</h2>
+                    <p class="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-light mb-2">Page 7</p>
+                    <h2 class="text-4xl font-serif-custom font-light text-white italic">Songs</h2>
                 </div>
 
                 <ul class="space-y-3 text-sm md:text-base font-light text-stone-200 bg-espresso-light p-8 rounded-2xl border border-stone-800">
@@ -255,7 +249,7 @@
                 <h2 class="text-3xl font-serif-custom font-light text-white italic">Swarnima &amp; Ujjwal</h2>
                 <p class="text-sm font-light">We can’t wait to celebrate this special milestone with our favorite people.</p>
                 <div class="pt-6 border-t border-stone-800 text-[10px] text-stone-500 uppercase tracking-[0.2em] font-light">
-                    25th &amp; 26th Jan, 2026 • Anandi Magic World, Lucknow, India
+                    25th &amp; 26th Jan, 2026 • Anandi Magic World, Lucknow India
                 </div>
             </div>
         </footer>
