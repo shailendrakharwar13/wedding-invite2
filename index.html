@@ -18,7 +18,7 @@
             background-color: #1c1816;
             color: #E6E1DC;
             overflow-x: hidden;
-            padding-bottom: 64px;
+            padding-bottom: 68px;
         }
         h1, h2, h3, h4, .font-serif-custom {
             font-family: 'Cormorant Garamond', serif;
@@ -33,7 +33,7 @@
         .btn-gold {
             background-color: #C5A880;
             color: #1c1816;
-            transition: all 0.3s ease;
+            transition: background-color 0.25s ease, transform 0.2s ease;
         }
         .btn-gold:hover {
             background-color: #D4AF37;
@@ -43,7 +43,8 @@
             to { transform: rotate(360deg); }
         }
         .cd-spinning {
-            animation: spinDisc 12s linear infinite;
+            animation: spinDisc 14s linear infinite;
+            will-change: transform;
         }
         .cd-paused {
             animation-play-state: paused;
@@ -53,17 +54,17 @@
 <body class="selection:bg-[#C5A880] selection:text-[#1c1816]">
 
     <!-- Background Audio: assets/music.mp3 -->
-    <audio id="bgMusic" loop>
+    <audio id="bgMusic" loop preload="metadata">
         <source src="assets/music.mp3" type="audio/mpeg">
         <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf756.mp3?filename=romantic-guitars-112133.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Page 1: Landing Page (Single Card: Swarnima & Ujjwal) -->
-    <div id="introOverlay" class="fixed inset-0 z-50 bg-[#1c1816] flex flex-col items-center justify-center text-center p-6 transition-opacity duration-700">
+    <div id="introOverlay" class="fixed inset-0 z-50 bg-[#1c1816] flex flex-col items-center justify-center text-center p-6 transition-opacity duration-500">
         <div class="max-w-md w-full space-y-6">
             <p class="text-[11px] uppercase tracking-[0.3em] text-[#C5A880] font-light">Tap the card to begin • With a little music 🤍</p>
 
-            <button type="button" onclick="startExperience()" class="w-full p-8 rounded-2xl bg-[#282320] border border-[#C5A880]/40 hover:border-[#C5A880] transition text-center cursor-pointer shadow-xl">
+            <button type="button" id="startCardBtn" onclick="startExperience()" class="w-full p-8 rounded-2xl bg-[#282320] border border-[#C5A880]/40 hover:border-[#C5A880] active:scale-[0.99] transition text-center cursor-pointer shadow-xl">
                 <span class="block text-[10px] uppercase tracking-[0.25em] text-[#C5A880] mb-3">Wedding Invitation</span>
                 <span class="font-serif-custom italic text-3xl sm:text-4xl text-white">Swarnima &amp; Ujjwal</span>
             </button>
@@ -71,7 +72,7 @@
     </div>
 
     <!-- Main Content -->
-    <div id="mainContent" class="opacity-0 transition-opacity duration-1000">
+    <div id="mainContent" class="hidden opacity-0 transition-opacity duration-700">
 
         <!-- Page 2: Couple, Date, Venue & Countdown Timer -->
         <header class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 py-16 border-b border-stone-800 bg-espresso">
@@ -135,14 +136,14 @@
                 <p class="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-light text-center">A Few Of Our Favorites</p>
                 <div class="grid sm:grid-cols-2 gap-6">
                     <div class="rounded-2xl overflow-hidden border border-[#C5A880]/30 bg-espresso-light p-3 shadow-xl">
-                        <img src="assets/photo1.jpeg" alt="Swarnima & Ujjwal 1" class="w-full h-96 object-cover rounded-xl bg-[#201B18]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <img src="assets/photo1.jpeg" alt="Swarnima & Ujjwal 1" loading="lazy" decoding="async" class="w-full h-96 object-cover rounded-xl bg-[#201B18]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden h-96 rounded-xl bg-[#201B18] flex-col items-center justify-center p-6 text-center border border-stone-700/60">
                             <span class="text-xs uppercase tracking-widest text-[#C5A880] mb-1">Photo 1</span>
                             <span class="text-[11px] text-stone-400">assets/photo1.jpeg</span>
                         </div>
                     </div>
                     <div class="rounded-2xl overflow-hidden border border-[#C5A880]/30 bg-espresso-light p-3 shadow-xl">
-                        <img src="assets/photo15.jpeg" alt="Swarnima & Ujjwal 2" class="w-full h-96 object-cover rounded-xl bg-[#201B18]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <img src="assets/photo15.jpeg" alt="Swarnima & Ujjwal 2" loading="lazy" decoding="async" class="w-full h-96 object-cover rounded-xl bg-[#201B18]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="hidden h-96 rounded-xl bg-[#201B18] flex-col items-center justify-center p-6 text-center border border-stone-700/60">
                             <span class="text-xs uppercase tracking-widest text-[#C5A880] mb-1">Photo 15</span>
                             <span class="text-[11px] text-stone-400">assets/photo15.jpeg</span>
@@ -162,28 +163,28 @@
 
                 <div class="space-y-8">
                     <div class="bg-espresso-light p-6 sm:p-8 rounded-2xl border border-stone-800 shadow-md overflow-hidden">
-                        <img src="assets/mehendi.jpeg" alt="Henna & Hues - Mehendi" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
+                        <img src="assets/mehendi.jpeg" alt="Henna & Hues - Mehendi" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
                         <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">25th January, 3 PM</span>
                         <h3 class="text-2xl font-serif-custom font-light text-white mb-1">Henna &amp; Hues - Mehendi</h3>
                         <p class="text-xs text-stone-400 font-light">📍 Mirage Hall, Anandi Magic World, Lucknow India</p>
                     </div>
 
                     <div class="bg-espresso-light p-6 sm:p-8 rounded-2xl border border-stone-800 shadow-md overflow-hidden">
-                        <img src="assets/engagement.jpeg" alt="A Symphony of Love - Engagement & Sangeet" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
+                        <img src="assets/engagement.jpeg" alt="A Symphony of Love - Engagement & Sangeet" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
                         <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">25th January, 7:30 PM</span>
                         <h3 class="text-2xl font-serif-custom font-light text-white mb-1">A Symphony of Love - Engagement &amp; Sangeet</h3>
                         <p class="text-xs text-stone-400 font-light">📍 Crystal Lawn, Anandi Magic World, Lucknow India</p>
                     </div>
 
                     <div class="bg-espresso-light p-6 sm:p-8 rounded-2xl border border-stone-800 shadow-md overflow-hidden">
-                        <img src="assets/haldi.jpeg" alt="The Golden Affair - Haldi Carnival" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
+                        <img src="assets/haldi.jpeg" alt="The Golden Affair - Haldi Carnival" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
                         <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">26th January, 10 am</span>
                         <h3 class="text-2xl font-serif-custom font-light text-white mb-1">The Golden Affair - Haldi Carnival</h3>
                         <p class="text-xs text-stone-400 font-light">📍 Pool Side Area, Anandi Magic World, Lucknow India</p>
                     </div>
 
                     <div class="bg-espresso-light p-6 sm:p-8 rounded-2xl border border-stone-800 shadow-md overflow-hidden">
-                        <img src="assets/royal affair.jpeg" alt="Royal Affair - Wedding Celebration" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
+                        <img src="assets/royal affair.jpeg" alt="Royal Affair - Wedding Celebration" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
                         <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">26th January, 7:30 PM</span>
                         <h3 class="text-2xl font-serif-custom font-light text-white mb-1">Royal Affair - Wedding Celebration</h3>
                         <p class="text-xs text-stone-400 font-light">📍 Paradise Lawn, Anandi Magic World, Lucknow India</p>
@@ -215,4 +216,148 @@
                 </div>
 
                 <!-- Dynamic Occasion Card -->
-                <div class="
+                <div class="bg-espresso border border-[#C5A880]/30 rounded-2xl p-6 sm:p-10 shadow-xl">
+                    <p id="occ-date" class="text-xs uppercase tracking-[0.2em] text-stone-400 mb-2">25th January • 3:00 PM</p>
+                    <h3 id="occ-title" class="text-3xl sm:text-4xl font-serif-custom italic text-white mb-2">Henna &amp; Hues</h3>
+                    <p id="occ-theme" class="text-xs uppercase tracking-[0.25em] text-[#C5A880] mb-4">Colours from Rainbow</p>
+                    <p id="occ-tip" class="text-sm text-stone-300 font-light max-w-md mx-auto mb-6">
+                        Vibrant, playful festive silhouettes in bright rainbow hues for a joyful afternoon celebration.
+                    </p>
+
+                    <div class="rounded-xl overflow-hidden border border-stone-800 max-w-md mx-auto mb-6 bg-[#201B18]">
+                        <img id="occ-img" src="assets/mehendi.jpeg" alt="Occasion Outfit Guide" loading="lazy" decoding="async" class="w-full h-72 object-cover" onerror="this.style.display='none';">
+                    </div>
+
+                    <!-- Suggested Color Swatches -->
+                    <div class="pt-4 border-t border-stone-800">
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-stone-400 mb-3">Suggested Hues</p>
+                        <div id="occ-swatches" class="flex items-center justify-center gap-3">
+                            <span class="w-6 h-6 rounded-full border border-white/20" style="background-color:#E05A47;"></span>
+                            <span class="w-6 h-6 rounded-full border border-white/20" style="background-color:#F2A93B;"></span>
+                            <span class="w-6 h-6 rounded-full border border-white/20" style="background-color:#4EA87E;"></span>
+                            <span class="w-6 h-6 rounded-full border border-white/20" style="background-color:#3B82F6;"></span>
+                            <span class="w-6 h-6 rounded-full border border-white/20" style="background-color:#D946EF;"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 7: CD Vinyl Playlist Player -->
+        <section id="playlist" class="py-20 px-6 bg-espresso text-center border-b border-stone-800">
+            <div class="max-w-lg mx-auto space-y-6">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.3em] text-stone-400 font-light mb-1">Our Playlist</p>
+                    <h2 class="text-3xl sm:text-4xl font-serif-custom italic font-light text-white">The songs that got us here</h2>
+                </div>
+
+                <!-- Rotating CD Disc -->
+                <div class="py-4 flex justify-center">
+                    <div id="cdDisc" class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full p-2 bg-gradient-to-tr from-[#282320] via-[#C5A880]/40 to-[#282320] shadow-2xl border border-[#C5A880]/40 cd-spinning">
+                        <img src="assets/photo1.jpeg" alt="CD Cover" loading="lazy" decoding="async" class="w-full h-full object-cover rounded-full grayscale contrast-110" onerror="this.src='assets/photo15.jpeg'">
+                        <div class="absolute inset-0 rounded-full border-[12px] border-black/20 pointer-events-none"></div>
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <div class="w-12 h-12 rounded-full bg-[#1c1816] border-4 border-[#C5A880]/70 shadow-inner"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Track Info -->
+                <div class="space-y-1">
+                    <h3 id="trackTitle" class="text-3xl font-serif-custom text-white">Cant Help Falling in Love</h3>
+                    <p id="trackArtist" class="text-[11px] uppercase tracking-[0.25em] text-[#C5A880]">Wedding Soundtrack</p>
+                    <p id="trackSubtitle" class="text-xs italic font-serif-custom text-stone-400">The forever classic</p>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="max-w-xs mx-auto pt-2">
+                    <div class="w-full h-[2px] bg-stone-800 rounded-full overflow-hidden">
+                        <div id="audioProgress" class="h-full bg-[#C5A880] w-1/4 transition-all duration-300"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-stone-500 mt-1.5">
+                        <span id="currentTime">0:00</span>
+                        <span id="totalTime">3:00</span>
+                    </div>
+                </div>
+
+                <!-- CD Player Controls -->
+                <div class="flex items-center justify-center gap-8 pt-2">
+                    <button type="button" onclick="prevTrack()" aria-label="Previous Track" class="text-[#C5A880] hover:text-white transition p-2 cursor-pointer">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>
+                    </button>
+
+                    <button type="button" onclick="togglePlay()" id="playPauseBtn" aria-label="Play or Pause" class="w-14 h-14 rounded-full border border-[#C5A880]/60 bg-[#282320] hover:border-[#C5A880] flex items-center justify-center text-white shadow-lg transition cursor-pointer">
+                        <svg id="pauseIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                        <svg id="playIcon" class="w-5 h-5 hidden ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+
+                    <button type="button" onclick="nextTrack()" aria-label="Next Track" class="text-[#C5A880] hover:text-white transition p-2 cursor-pointer">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg>
+                    </button>
+                </div>
+
+                <!-- Open on YouTube & Track Counter -->
+                <div class="pt-3 space-y-2">
+                    <a id="youtubeLink" href="https://www.youtube.com/results?search_query=Cant+Help+Falling+in+Love" target="_blank" rel="noopener noreferrer" class="inline-block text-[10px] uppercase tracking-[0.25em] text-[#C5A880] hover:underline">
+                        Open on YouTube ↗
+                    </a>
+                    <p id="trackCounter" class="text-[10px] uppercase tracking-[0.25em] text-stone-500">Track 1 of 10</p>
+                </div>
+
+                <!-- Full Song List Selector -->
+                <div class="pt-4">
+                    <div id="playlistChips" class="flex flex-wrap justify-center gap-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP Form -->
+        <section id="rsvp" class="py-20 px-6 bg-espresso-light">
+            <div class="max-w-xl mx-auto">
+                <div class="text-center mb-12">
+                    <p class="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-light mb-2">Kindly Respond</p>
+                    <h2 class="text-4xl font-serif-custom font-light text-white">Will you join us?</h2>
+                </div>
+
+                <form id="rsvpForm" onsubmit="handleRSVP(event)" class="space-y-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-stone-400 font-light mb-2">Full name</label>
+                        <input type="text" id="guestName" required class="w-full bg-espresso border border-stone-700 rounded-lg px-4 py-3 text-white font-light focus:outline-none focus:border-[#C5A880]">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-stone-400 font-light mb-2">Email address</label>
+                        <input type="email" id="guestEmail" required class="w-full bg-espresso border border-stone-700 rounded-lg px-4 py-3 text-white font-light focus:outline-none focus:border-[#C5A880]">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-stone-400 font-light mb-2">Phone number</label>
+                        <input type="tel" id="guestPhone" required class="w-full bg-espresso border border-stone-700 rounded-lg px-4 py-3 text-white font-light focus:outline-none focus:border-[#C5A880]">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <button type="submit" class="w-full btn-gold py-3 rounded-lg font-light text-xs uppercase tracking-[0.2em] shadow-md">Joyfully Accept</button>
+                        <button type="button" onclick="handleDecline()" class="w-full bg-espresso border border-[#C5A880] text-[#C5A880] hover:bg-[#C5A880]/10 py-3 rounded-lg font-light text-xs uppercase tracking-[0.2em] transition">Regretfully Decline</button>
+                    </div>
+                </form>
+                <div id="rsvpMessage" class="mt-4 text-center text-sm text-[#C5A880] font-light"></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-espresso text-stone-400 py-16 px-6 text-center border-t border-stone-800">
+            <div class="max-w-xl mx-auto space-y-4">
+                <h2 class="text-3xl font-serif-custom font-light text-white italic">Swarnima &amp; Ujjwal</h2>
+                <p class="text-sm font-light">We can’t wait to celebrate this special milestone with our favorite people.</p>
+                <div class="pt-6 border-t border-stone-800 text-[10px] text-stone-500 uppercase tracking-[0.2em] font-light">
+                    25th &amp; 26th Jan • Anandi Magic World, Lucknow India
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Fixed Bottom Navigation Bar (Playlist & RSVP) -->
+    <div id="bottomBar" class="hidden fixed bottom-0 inset-x-0 z-40 bg-[#1c1816]/95 border-t border-stone-800">
+        <div class="max-w-xl mx-auto grid grid-cols-2 p-2 gap-2">
+            <a href="#playlist" class="py-3 text-center text-[10px] uppercase tracking-[0.25em] text-[#E6E1DC] bg-[#282320] hover:bg-stone-800 rounded-lg transition">
+                Playlist
+            </a>
+            <a
