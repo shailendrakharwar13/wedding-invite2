@@ -132,30 +132,47 @@
             </div>
         </header>
 
-        <!-- Page 3 & 4: A Few Of Our Favorites (Couple Photos) -->
-        <section class="py-16 bg-warm-blush px-6 border-b border-[#E6DAC8]">
-            <div class="max-w-3xl mx-auto space-y-6">
-                <p class="text-xs uppercase tracking-[0.3em] text-[#9E7840] font-medium text-center">A Few Of Our Favorites</p>
-                <div class="grid sm:grid-cols-2 gap-6">
-                    <div class="rounded-2xl overflow-hidden border border-[#C5A880]/50 bg-champagne-card p-3 shadow-md">
-                        <img src="assets/photo1.jpeg" alt="Ujjwal & Swarnima 1" decoding="async" class="w-full h-96 object-cover rounded-xl bg-[#EFE7DC]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div style="display:none;" class="h-96 rounded-xl bg-[#EFE7DC] flex-col items-center justify-center p-6 text-center border border-[#D8C8B2]">
-                            <span class="text-xs uppercase tracking-widest text-[#9E7840] mb-1 font-medium">Photo 1</span>
-                            <span class="text-[11px] text-[#6E5E4F]">assets/photo1.jpeg</span>
-                        </div>
+        <!-- Page 3 & 4: A Few Of Our Favorites (Shruti & Sam Style Center-Peek Carousel) -->
+        <section id="favorites" class="py-16 bg-warm-blush border-b border-[#E6DAC8] overflow-hidden select-none">
+            <div class="max-w-2xl mx-auto space-y-6">
+                <p class="text-[11px] uppercase tracking-[0.35em] text-[#9E7840] font-medium text-center px-6">
+                    A Few Of Our Favorites
+                </p>
+
+                <!-- 3-Pane Peek Slider Track -->
+                <div id="favSliderArea" class="relative flex items-center justify-center gap-3 sm:gap-4 w-full overflow-hidden cursor-grab active:cursor-grabbing">
+                    <!-- Left Peek Photo -->
+                    <button type="button" onclick="prevFavSlide()" aria-label="Previous photo" class="shrink-0 w-16 sm:w-28 md:w-36 h-72 sm:h-80 md:h-96 overflow-hidden opacity-75 hover:opacity-95 transition duration-300 cursor-pointer bg-[#EFE7DC]">
+                        <img id="favPrevImg" src="assets/photo15.jpeg" alt="Previous favorite" class="w-full h-full object-cover pointer-events-none">
+                    </button>
+
+                    <!-- Center Active Photo -->
+                    <div onclick="nextFavSlide()" class="shrink-0 w-[68vw] max-w-[340px] sm:w-80 md:w-96 h-72 sm:h-80 md:h-96 overflow-hidden shadow-lg bg-[#EFE7DC] border border-[#C5A880]/40 cursor-pointer">
+                        <img id="favActiveImg" src="assets/photo1.jpeg" alt="Ujjwal & Swarnima favorite" class="w-full h-full object-cover transition-opacity duration-300 pointer-events-none">
                     </div>
-                    <div class="rounded-2xl overflow-hidden border border-[#C5A880]/50 bg-champagne-card p-3 shadow-md">
-                        <img src="assets/photo15.jpeg" alt="Ujjwal & Swarnima 2" decoding="async" class="w-full h-96 object-cover rounded-xl bg-[#EFE7DC]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div style="display:none;" class="h-96 rounded-xl bg-[#EFE7DC] flex-col items-center justify-center p-6 text-center border border-[#D8C8B2]">
-                            <span class="text-xs uppercase tracking-widest text-[#9E7840] mb-1 font-medium">Photo 15</span>
-                            <span class="text-[11px] text-[#6E5E4F]">assets/photo15.jpeg</span>
-                        </div>
-                    </div>
+
+                    <!-- Right Peek Photo -->
+                    <button type="button" onclick="nextFavSlide()" aria-label="Next photo" class="shrink-0 w-16 sm:w-28 md:w-36 h-72 sm:h-80 md:h-96 overflow-hidden opacity-75 hover:opacity-95 transition duration-300 cursor-pointer bg-[#EFE7DC]">
+                        <img id="favNextImg" src="assets/photo2.jpeg" alt="Next favorite" class="w-full h-full object-cover pointer-events-none">
+                    </button>
+                </div>
+
+                <!-- < SWIPE OR TAP FOR MORE > Control Bar -->
+                <div class="flex items-center justify-center gap-6 pt-1 px-6">
+                    <button type="button" onclick="prevFavSlide()" aria-label="Previous Slide" class="text-[#7A6A5B] hover:text-[#2B2118] transition p-1.5 cursor-pointer text-sm">
+                        &#10094;
+                    </button>
+                    <button type="button" onclick="nextFavSlide()" class="text-[10px] uppercase tracking-[0.3em] text-[#7A6A5B] hover:text-[#2B2118] transition cursor-pointer font-medium">
+                        Swipe or tap for more
+                    </button>
+                    <button type="button" onclick="nextFavSlide()" aria-label="Next Slide" class="text-[#7A6A5B] hover:text-[#2B2118] transition p-1.5 cursor-pointer text-sm">
+                        &#10095;
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- Page 5: Wedding Events Details (Photos removed from event cards as requested) -->
+        <!-- Page 5: Wedding Events Details -->
         <section class="py-20 px-6 bg-ivory border-b border-[#E6DAC8]">
             <div class="max-w-3xl mx-auto">
                 <div class="text-center mb-14">
@@ -421,6 +438,62 @@
             }
             updateCountdown();
             setInterval(updateCountdown, 1000);
+
+            // 1.5 A Few Of Our Favorites Carousel (Shruti & Sam style)
+            const favPhotos = [
+                "assets/photo1.jpeg",
+                "assets/photo2.jpeg",
+                "assets/photo3.jpeg",
+                "assets/photo4.jpeg",
+                "assets/photo5.jpeg",
+                "assets/photo6.jpeg",
+                "assets/photo7.jpeg",
+                "assets/photo15.jpeg"
+            ];
+            let favIdx = 0;
+
+            function renderFavSlider() {
+                const total = favPhotos.length;
+                const prevIdx = (favIdx - 1 + total) % total;
+                const nextIdx = (favIdx + 1) % total;
+                const prevEl = document.getElementById("favPrevImg");
+                const activeEl = document.getElementById("favActiveImg");
+                const nextEl = document.getElementById("favNextImg");
+
+                if (prevEl) prevEl.src = favPhotos[prevIdx];
+                if (activeEl) activeEl.src = favPhotos[favIdx];
+                if (nextEl) nextEl.src = favPhotos[nextIdx];
+            }
+
+            window.nextFavSlide = function () {
+                favIdx = (favIdx + 1) % favPhotos.length;
+                renderFavSlider();
+            };
+
+            window.prevFavSlide = function () {
+                favIdx = (favIdx - 1 + favPhotos.length) % favPhotos.length;
+                renderFavSlider();
+            };
+
+            const favSliderArea = document.getElementById("favSliderArea");
+            if (favSliderArea) {
+                let touchStartX = 0;
+                favSliderArea.addEventListener("touchstart", function (e) {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+
+                favSliderArea.addEventListener("touchend", function (e) {
+                    const diffX = e.changedTouches[0].screenX - touchStartX;
+                    if (Math.abs(diffX) > 35) {
+                        if (diffX < 0) {
+                            window.nextFavSlide();
+                        } else {
+                            window.prevFavSlide();
+                        }
+                    }
+                }, { passive: true });
+            }
+            renderFavSlider();
 
             // 2. What To Wear Occasion Tabs
             const occasions = {
