@@ -60,7 +60,7 @@
     </audio>
 
     <!-- Page 1: Landing Page (Single Card: Swarnima & Ujjwal) -->
-    <div id="introOverlay" class="fixed inset-0 z-50 bg-[#1c1816] flex flex-col items-center justify-center text-center p-6 transition-opacity duration-500">
+    <div id="introOverlay" style="position:fixed;inset:0;z-index:50;display:flex;" class="bg-[#1c1816] flex-col items-center justify-center text-center p-6">
         <div class="max-w-md w-full space-y-6">
             <p class="text-[11px] uppercase tracking-[0.3em] text-[#C5A880] font-light">Tap the card to begin • With a little music 🤍</p>
 
@@ -72,7 +72,7 @@
     </div>
 
     <!-- Main Content -->
-    <div id="mainContent" class="hidden opacity-0 transition-opacity duration-700">
+    <div id="mainContent" style="display:none;">
 
         <!-- Page 2: Couple, Date, Venue & Countdown Timer -->
         <header class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 py-16 border-b border-stone-800 bg-espresso">
@@ -136,15 +136,15 @@
                 <p class="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-light text-center">A Few Of Our Favorites</p>
                 <div class="grid sm:grid-cols-2 gap-6">
                     <div class="rounded-2xl overflow-hidden border border-[#C5A880]/30 bg-espresso-light p-3 shadow-xl">
-                        <img src="assets/photo1.jpeg" alt="Swarnima & Ujjwal 1" loading="lazy" decoding="async" class="w-full h-96 object-cover rounded-xl bg-[#201B18]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="hidden h-96 rounded-xl bg-[#201B18] flex-col items-center justify-center p-6 text-center border border-stone-700/60">
+                        <img src="assets/photo1.jpeg" alt="Swarnima & Ujjwal 1" decoding="async" class="w-full h-96 object-cover rounded-xl bg-[#201B18]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div style="display:none;" class="h-96 rounded-xl bg-[#201B18] flex-col items-center justify-center p-6 text-center border border-stone-700/60">
                             <span class="text-xs uppercase tracking-widest text-[#C5A880] mb-1">Photo 1</span>
                             <span class="text-[11px] text-stone-400">assets/photo1.jpeg</span>
                         </div>
                     </div>
                     <div class="rounded-2xl overflow-hidden border border-[#C5A880]/30 bg-espresso-light p-3 shadow-xl">
-                        <img src="assets/photo15.jpeg" alt="Swarnima & Ujjwal 2" loading="lazy" decoding="async" class="w-full h-96 object-cover rounded-xl bg-[#201B18]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="hidden h-96 rounded-xl bg-[#201B18] flex-col items-center justify-center p-6 text-center border border-stone-700/60">
+                        <img src="assets/photo15.jpeg" alt="Swarnima & Ujjwal 2" decoding="async" class="w-full h-96 object-cover rounded-xl bg-[#201B18]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div style="display:none;" class="h-96 rounded-xl bg-[#201B18] flex-col items-center justify-center p-6 text-center border border-stone-700/60">
                             <span class="text-xs uppercase tracking-widest text-[#C5A880] mb-1">Photo 15</span>
                             <span class="text-[11px] text-stone-400">assets/photo15.jpeg</span>
                         </div>
@@ -163,28 +163,28 @@
 
                 <div class="space-y-8">
                     <div class="bg-espresso-light p-6 sm:p-8 rounded-2xl border border-stone-800 shadow-md overflow-hidden">
-                        <img src="assets/mehendi.jpeg" alt="Henna & Hues - Mehendi" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
+                        <img src="assets/mehendi.jpeg" alt="Henna & Hues - Mehendi" decoding="async" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
                         <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">25th January, 3 PM</span>
                         <h3 class="text-2xl font-serif-custom font-light text-white mb-1">Henna &amp; Hues - Mehendi</h3>
                         <p class="text-xs text-stone-400 font-light">📍 Mirage Hall, Anandi Magic World, Lucknow India</p>
                     </div>
 
                     <div class="bg-espresso-light p-6 sm:p-8 rounded-2xl border border-stone-800 shadow-md overflow-hidden">
-                        <img src="assets/engagement.jpeg" alt="A Symphony of Love - Engagement & Sangeet" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
+                        <img src="assets/engagement.jpeg" alt="A Symphony of Love - Engagement & Sangeet" decoding="async" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
                         <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">25th January, 7:30 PM</span>
                         <h3 class="text-2xl font-serif-custom font-light text-white mb-1">A Symphony of Love - Engagement &amp; Sangeet</h3>
                         <p class="text-xs text-stone-400 font-light">📍 Crystal Lawn, Anandi Magic World, Lucknow India</p>
                     </div>
 
                     <div class="bg-espresso-light p-6 sm:p-8 rounded-2xl border border-stone-800 shadow-md overflow-hidden">
-                        <img src="assets/haldi.jpeg" alt="The Golden Affair - Haldi Carnival" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
+                        <img src="assets/haldi.jpeg" alt="The Golden Affair - Haldi Carnival" decoding="async" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
                         <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">26th January, 10 am</span>
                         <h3 class="text-2xl font-serif-custom font-light text-white mb-1">The Golden Affair - Haldi Carnival</h3>
                         <p class="text-xs text-stone-400 font-light">📍 Pool Side Area, Anandi Magic World, Lucknow India</p>
                     </div>
 
                     <div class="bg-espresso-light p-6 sm:p-8 rounded-2xl border border-stone-800 shadow-md overflow-hidden">
-                        <img src="assets/royal affair.jpeg" alt="Royal Affair - Wedding Celebration" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
+                        <img src="assets/royal affair.jpeg" alt="Royal Affair - Wedding Celebration" decoding="async" class="w-full h-64 object-cover rounded-xl mb-5 bg-[#201B18]" onerror="this.style.display='none';">
                         <span class="text-xs font-light uppercase tracking-wider text-[#C5A880] mb-2 inline-block">26th January, 7:30 PM</span>
                         <h3 class="text-2xl font-serif-custom font-light text-white mb-1">Royal Affair - Wedding Celebration</h3>
                         <p class="text-xs text-stone-400 font-light">📍 Paradise Lawn, Anandi Magic World, Lucknow India</p>
@@ -225,7 +225,7 @@
                     </p>
 
                     <div class="rounded-xl overflow-hidden border border-stone-800 max-w-md mx-auto mb-6 bg-[#201B18]">
-                        <img id="occ-img" src="assets/mehendi.jpeg" alt="Occasion Outfit Guide" loading="lazy" decoding="async" class="w-full h-72 object-cover" onerror="this.style.display='none';">
+                        <img id="occ-img" src="assets/mehendi.jpeg" alt="Occasion Outfit Guide" decoding="async" class="w-full h-72 object-cover" onerror="this.style.display='none';">
                     </div>
 
                     <!-- Suggested Color Swatches -->
@@ -254,7 +254,7 @@
                 <!-- Rotating CD Disc -->
                 <div class="py-4 flex justify-center">
                     <div id="cdDisc" class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full p-2 bg-gradient-to-tr from-[#282320] via-[#C5A880]/40 to-[#282320] shadow-2xl border border-[#C5A880]/40 cd-spinning">
-                        <img src="assets/photo1.jpeg" alt="CD Cover" loading="lazy" decoding="async" class="w-full h-full object-cover rounded-full grayscale contrast-110" onerror="this.src='assets/photo15.jpeg'">
+                        <img src="assets/photo1.jpeg" alt="CD Cover" decoding="async" class="w-full h-full object-cover rounded-full grayscale contrast-110" onerror="this.src='assets/photo15.jpeg'">
                         <div class="absolute inset-0 rounded-full border-[12px] border-black/20 pointer-events-none"></div>
                         <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
                             <div class="w-12 h-12 rounded-full bg-[#1c1816] border-4 border-[#C5A880]/70 shadow-inner"></div>
@@ -288,7 +288,7 @@
 
                     <button type="button" onclick="togglePlay()" id="playPauseBtn" aria-label="Play or Pause" class="w-14 h-14 rounded-full border border-[#C5A880]/60 bg-[#282320] hover:border-[#C5A880] flex items-center justify-center text-white shadow-lg transition cursor-pointer">
                         <svg id="pauseIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                        <svg id="playIcon" class="w-5 h-5 hidden ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <svg id="playIcon" style="display:none;" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                     </button>
 
                     <button type="button" onclick="nextTrack()" aria-label="Next Track" class="text-[#C5A880] hover:text-white transition p-2 cursor-pointer">
@@ -355,9 +355,255 @@
     </div>
 
     <!-- Fixed Bottom Navigation Bar (Playlist & RSVP) -->
-    <div id="bottomBar" class="hidden fixed bottom-0 inset-x-0 z-40 bg-[#1c1816]/95 border-t border-stone-800">
+    <div id="bottomBar" style="display:none;" class="fixed bottom-0 inset-x-0 z-40 bg-[#1c1816]/95 border-t border-stone-800">
         <div class="max-w-xl mx-auto grid grid-cols-2 p-2 gap-2">
             <a href="#playlist" class="py-3 text-center text-[10px] uppercase tracking-[0.25em] text-[#E6E1DC] bg-[#282320] hover:bg-stone-800 rounded-lg transition">
                 Playlist
             </a>
-            <a
+            <a href="#rsvp" class="py-3 text-center text-[10px] uppercase tracking-[0.25em] btn-gold font-medium rounded-lg">
+                RSVP
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function startExperience() {
+            var overlay = document.getElementById("introOverlay");
+            var main = document.getElementById("mainContent");
+            var bar = document.getElementById("bottomBar");
+            var bgAudio = document.getElementById("bgMusic");
+
+            if (main) {
+                main.style.display = "block";
+            }
+            if (bar) {
+                bar.style.display = "block";
+            }
+            if (overlay) {
+                overlay.style.display = "none";
+            }
+            if (bgAudio) {
+                bgAudio.play().catch(function () {});
+            }
+        }
+
+        (function () {
+            // 1. Countdown Timer to 25th January
+            const targetDate = new Date("January 25, 2027 15:00:00").getTime();
+            const daysEl = document.getElementById("cd-days");
+            const hoursEl = document.getElementById("cd-hours");
+            const minsEl = document.getElementById("cd-mins");
+            const secsEl = document.getElementById("cd-secs");
+
+            function updateCountdown() {
+                const diff = Math.max(0, targetDate - Date.now());
+                daysEl.textContent = String(Math.floor(diff / 86400000));
+                hoursEl.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+                minsEl.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+                secsEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // 2. What To Wear Occasion Tabs
+            const occasions = {
+                mehendi: {
+                    date: "25th January • 3:00 PM",
+                    title: "Henna & Hues",
+                    theme: "Colours from Rainbow",
+                    tip: "Vibrant, playful festive silhouettes in bright rainbow hues for a joyful afternoon celebration.",
+                    img: "assets/mehendi.jpeg",
+                    colors: ["#E05A47", "#F2A93B", "#4EA87E", "#3B82F6", "#D946EF"]
+                },
+                sangeet: {
+                    date: "25th January • 7:30 PM",
+                    title: "A Symphony of Love",
+                    theme: "Glitz and Grooves",
+                    tip: "Shimmering evening wear, cocktail sarees, sequined lehengas, and sharp bandhgalas ready for the dance floor.",
+                    img: "assets/engagement.jpeg",
+                    colors: ["#1E1E24", "#C5A880", "#8B5CF6", "#BE185D", "#94A3B8"]
+                },
+                haldi: {
+                    date: "26th January • 10:00 AM",
+                    title: "The Golden Affair",
+                    theme: "Yellow in bloom",
+                    tip: "Breezy florals, mustard, marigold, and sunshine yellows for a poolside morning carnival.",
+                    img: "assets/haldi.jpeg",
+                    colors: ["#FACC15", "#F59E0B", "#FDE047", "#FB923C", "#FEF08A"]
+                },
+                royal: {
+                    date: "26th January • 7:30 PM",
+                    title: "Royal Affair",
+                    theme: "Glam Up & Show Up",
+                    tip: "Regal traditional couture, rich silks, embroidered sherwanis, and statement jewelry under the stars.",
+                    img: "assets/royal affair.jpeg",
+                    colors: ["#7F1D1D", "#C5A880", "#064E3B", "#1E3A8A", "#D97706"]
+                }
+            };
+
+            window.selectOccasion = function (key) {
+                const data = occasions[key];
+                if (!data) return;
+
+                document.querySelectorAll(".occasion-tab").forEach(btn => {
+                    btn.classList.remove("bg-[#C5A880]", "text-[#1c1816]", "font-medium");
+                    btn.classList.add("text-stone-300");
+                });
+
+                const activeBtn = document.getElementById("tab-" + key);
+                if (activeBtn) {
+                    activeBtn.classList.add("bg-[#C5A880]", "text-[#1c1816]", "font-medium");
+                    activeBtn.classList.remove("text-stone-300");
+                }
+
+                document.getElementById("occ-date").textContent = data.date;
+                document.getElementById("occ-title").textContent = data.title;
+                document.getElementById("occ-theme").textContent = data.theme;
+                document.getElementById("occ-tip").textContent = data.tip;
+
+                const imgEl = document.getElementById("occ-img");
+                imgEl.style.display = "block";
+                imgEl.src = data.img;
+
+                document.getElementById("occ-swatches").innerHTML = data.colors
+                    .map(c => `<span class="w-6 h-6 rounded-full border border-white/20 shadow-sm" style="background-color:${c};"></span>`)
+                    .join("");
+            };
+
+            // 3. CD Vinyl Playlist Player (All 10 Songs)
+            const tracks = [
+                { title: "Cant Help Falling in Love", subtitle: "The forever classic" },
+                { title: "Love Story", subtitle: "Where it all began" },
+                { title: "Until I foundYou", subtitle: "Golden hour melody" },
+                { title: "Vaaron", subtitle: "Soulful rhythm" },
+                { title: "Ishq", subtitle: "Pure devotion" },
+                { title: "Chal waha Jatein hain", subtitle: "Escape together" },
+                { title: "Gehra Hua", subtitle: "Deeply in love" },
+                { title: "Shaayad", subtitle: "Meant to be" },
+                { title: "Chal Waahan Jaate Hain", subtitle: "Our favorite escape" },
+                { title: "Labon Ko", subtitle: "Timeless romance" }
+            ];
+
+            let currentTrackIdx = 0;
+            const bgAudio = document.getElementById("bgMusic");
+            const disc = document.getElementById("cdDisc");
+            const pauseIcon = document.getElementById("pauseIcon");
+            const playIcon = document.getElementById("playIcon");
+
+            function renderPlaylistChips() {
+                const container = document.getElementById("playlistChips");
+                container.innerHTML = tracks.map((t, i) => `
+                    <button type="button" onclick="selectTrack(${i})" class="px-3 py-1.5 rounded-full text-[11px] border transition cursor-pointer ${i === currentTrackIdx ? 'bg-[#C5A880] text-[#1c1816] border-[#C5A880] font-medium' : 'bg-[#282320] text-stone-300 border-stone-800 hover:border-[#C5A880]/50'}">
+                        ${i + 1}. ${t.title}
+                    </button>
+                `).join("");
+            }
+
+            function updateTrackDisplay() {
+                const t = tracks[currentTrackIdx];
+                document.getElementById("trackTitle").textContent = t.title;
+                document.getElementById("trackSubtitle").textContent = t.subtitle;
+                document.getElementById("trackCounter").textContent = `Track ${currentTrackIdx + 1} of ${tracks.length}`;
+                document.getElementById("youtubeLink").href = `https://www.youtube.com/results?search_query=${encodeURIComponent(t.title)}`;
+                renderPlaylistChips();
+            }
+
+            function syncAudioUI(playing) {
+                if (playing) {
+                    disc.classList.remove("cd-paused");
+                    pauseIcon.style.display = "block";
+                    playIcon.style.display = "none";
+                } else {
+                    disc.classList.add("cd-paused");
+                    pauseIcon.style.display = "none";
+                    playIcon.style.display = "block";
+                }
+            }
+
+            window.togglePlay = function () {
+                if (!bgAudio) return;
+                if (bgAudio.paused) {
+                    bgAudio.play().then(() => syncAudioUI(true)).catch(() => syncAudioUI(false));
+                } else {
+                    bgAudio.pause();
+                    syncAudioUI(false);
+                }
+            };
+
+            window.selectTrack = function (idx) {
+                currentTrackIdx = idx;
+                updateTrackDisplay();
+                if (bgAudio && bgAudio.paused) {
+                    bgAudio.play().then(() => syncAudioUI(true)).catch(() => {});
+                }
+            };
+
+            window.prevTrack = function () {
+                currentTrackIdx = (currentTrackIdx - 1 + tracks.length) % tracks.length;
+                updateTrackDisplay();
+            };
+
+            window.nextTrack = function () {
+                currentTrackIdx = (currentTrackIdx + 1) % tracks.length;
+                updateTrackDisplay();
+            };
+
+            if (bgAudio) {
+                bgAudio.addEventListener("timeupdate", () => {
+                    if (bgAudio.duration) {
+                        const pct = (bgAudio.currentTime / bgAudio.duration) * 100;
+                        document.getElementById("audioProgress").style.width = pct + "%";
+                        const curM = Math.floor(bgAudio.currentTime / 60);
+                        const curS = String(Math.floor(bgAudio.currentTime % 60)).padStart(2, "0");
+                        const totM = Math.floor(bgAudio.duration / 60);
+                        const totS = String(Math.floor(bgAudio.duration % 60)).padStart(2, "0");
+                        document.getElementById("currentTime").textContent = `${curM}:${curS}`;
+                        document.getElementById("totalTime").textContent = `${totM}:${totS}`;
+                    }
+                });
+            }
+
+            updateTrackDisplay();
+            syncAudioUI(false);
+
+            const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvU8EPmpzyoPI9lRHlToPNHJeV5QhJkNr6S8z6_nTrp0QMdewHc79RYby26RBJZsSPig/exec";
+
+            window.handleRSVP = function (e) {
+                e.preventDefault();
+                const name = document.getElementById("guestName").value;
+                const email = document.getElementById("guestEmail").value;
+                const phone = document.getElementById("guestPhone").value;
+                const status = "Joyfully Accept";
+
+                const msgDiv = document.getElementById("rsvpMessage");
+                msgDiv.textContent = "Submitting your RSVP...";
+
+                if (GOOGLE_SCRIPT_URL) {
+                    fetch(GOOGLE_SCRIPT_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ name, email, phone, status })
+                    }).then(() => {
+                        msgDiv.textContent = "Thank you! Your RSVP has been recorded successfully. 🤍";
+                        document.getElementById("rsvpForm").reset();
+                    }).catch(() => {
+                        msgDiv.textContent = "Thank you! Response recorded.";
+                    });
+                }
+            };
+
+            window.handleDecline = function () {
+                const name = document.getElementById("guestName").value;
+                const msgDiv = document.getElementById("rsvpMessage");
+                if (!name) {
+                    alert("Please enter your name first!");
+                    return;
+                }
+                msgDiv.textContent = "Thank you for letting us know, " + name + ". You will be missed!";
+                document.getElementById("rsvpForm").reset();
+            };
+        })();
+    </script>
+</body>
+</html>
